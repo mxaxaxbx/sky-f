@@ -897,7 +897,7 @@
                           <span>Rename</span>
                         </button>
                         <!-- edit text file -->
-                        <button
+                        <!-- <button
                           v-if="isEditableFile(file)"
                           type="button"
                           @click="() => { router.push(`/app/editor/${file.id}`); close(); }"
@@ -911,7 +911,7 @@
                         >
                           <img src="/icon/icon-edit.svg" alt="edit" class="h-6 mr-4 grayscale"/>
                           <span>Edit</span>
-                        </button>
+                        </button>  -->
                       </div>
 
                       <!--actions file-->
