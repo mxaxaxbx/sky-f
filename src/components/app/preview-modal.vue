@@ -805,7 +805,9 @@
             file.name?.endsWith('.ts') ||
             file.name?.endsWith('.js') ||
             file.name?.endsWith('.py') ||
-            file.name?.endsWith('.env')
+            file.name?.endsWith('.env') ||
+            file.contentType === 'application/json' ||
+            file.name?.toLowerCase().endsWith('.json')
           )"
             class="
               w-full h-full overflow-auto
@@ -1379,7 +1381,7 @@ async function getBase64(currentFile: FileI) {
       textContent.value = await blob.text();
     }
 
-    if (currentFile.contentType.startsWith('application/json')) {
+    if (currentFile.contentType.startsWith('application/json') || currentFile.name?.toLowerCase().endsWith('.json')) {
       try {
         const raw = await blob.text();
         textContent.value = JSON.stringify(JSON.parse(raw), null, 2);
@@ -1409,7 +1411,7 @@ async function getBase64(currentFile: FileI) {
     textContent.value = await fetch(url).then((r) => r.text());
   }
 
-  if (currentFile.contentType.startsWith('application/json')) {
+  if (currentFile.contentType.startsWith('application/json') || currentFile.name?.toLowerCase().endsWith('.json')) {
     try {
       const raw = await fetch(url).then((r) => r.text());
       textContent.value = JSON.stringify(JSON.parse(raw), null, 2);
