@@ -235,13 +235,20 @@ export const actions: ActionTree<ShareStateI, RootStateI> = {
 
     try {
       // Make request with credentials to include cookies
-      await storageClient.post(
+      const { data } = await storageClient.post(
         `/api/public/shares/${payload.token}/verify`,
         { password: payload.password },
         {
           withCredentials: true,
         },
       );
+
+      // Keep the temporary access token so later requests can send
+      // "Authorization: DGTK <token>" (e.g. downloadShare).
+      const result: ShareVerifyResultI = snakeToCamel(data);
+      if (result?.token) {
+        context.commit('setAccessToken', result.token);
+      }
 
       context.commit('setPublicShareLoading', false);
     } catch (error) {

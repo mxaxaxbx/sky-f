@@ -92,8 +92,10 @@ function customErrorHandler(error: any) {
 baseHttpClient.interceptors.request.use((config) => {
   const modifiedConfig = config;
 
+  // Respect an Authorization header set explicitly by the caller (e.g. the
+  // share access token), instead of overwriting it with the session token.
   const token = localStorage.getItem('token');
-  if (token) {
+  if (token && !modifiedConfig.headers.Authorization) {
     modifiedConfig.headers.Authorization = `DGTK ${token}`;
   }
 
