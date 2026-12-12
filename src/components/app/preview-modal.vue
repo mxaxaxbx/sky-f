@@ -1820,7 +1820,23 @@ async function castVideo() {
     return;
   }
 
-  const url = await store.dispatch('files/getDownloadUrl', file.value);
+  // The Chromecast receiver fetches the URL itself and cannot send our
+  // Authorization header, so HLS sources get the same token/proxy query params
+  // the in-page player uses, and wrapped .m3u files are resolved to the real stream.
+  let url: string | null = null;
+  if (isHlsPlaylist(file.value)) {
+    const streamUrl = isWrappedPlaylistFile(file.value)
+      ? await resolveHlsStreamUrl(file.value)
+      : await store.dispatch('files/getDownloadUrl', file.value);
+    url = streamUrl ? buildProxiedHlsUrl(streamUrl, localStorage.getItem('token')) : null;
+  } else {
+    url = await store.dispatch('files/getDownloadUrl', file.value);
+  }
+
+  if (!url) {
+    console.error('No media URL available for Chromecast');
+    return;
+  }
 
   const mediaType = isHlsPlaylist(file.value)
     ? 'application/vnd.apple.mpegurl'
