@@ -120,15 +120,20 @@
               v-for="file in sharedFiles"
               :key="file.id"
               class="
-                flex items-center justify-end gap-1
+                flex items-center gap-2 min-w-0
               "
               :class="{ '': store.state.files.activePreviewFile?.id === 'shared-' + file.id }"
-              tabindex="0"
             >
+                <div class="flex-1 min-w-0 flex flex-col">
+                  <span class="text-sm text-[var(--text)] break-all">{{ resolveName(file) }}</span>
+                  <span v-if="file.size" class="text-xs text-[var(--text-terceary)]">{{ formatSize(file.size) }}</span>
+                </div>
+
                 <button
                   type="button"
                   @click="openPreview(file)"
                   @keydown.enter="openPreview(file)"
+                  :aria-label="`Preview ${resolveName(file)}`"
                   class="
                     border border-[var(--color-primary)]
                     text-[var(--color-primary)] font-medium text-sm
@@ -148,13 +153,17 @@
                   "
                   title="Preview"
                   >
-                      <img src="/icon/icon-preview.svg" alt="preview"
-                        class="h-5 w-5"/>
+                    <img
+                      src="/icon/icon-preview.svg"
+                      alt="preview"
+                      class="h-5 w-5"
+                    />
                 </button>
 
                 <button
-                  @click="download"
-                  :disabled="downloading"
+                  type="button"
+                  @click="downloadOne(file)"
+                  :aria-label="`Download ${resolveName(file)}`"
                   class="
                     border border-[var(--color-primary)]
                     text-[var(--color-primary)] font-medium text-sm
