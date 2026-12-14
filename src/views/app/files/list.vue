@@ -567,6 +567,21 @@
                       <div class="flex flex-col font-regular text-sm text-[#868686]">
 
                         <div class="border-b border-[var(--border)] p-1 space-y-1">
+                          <!--share folder link-->
+                          <button
+                            type="button"
+                            @click="() => { store.commit('files/setActiveShareFolder', folder); close(); }"
+                            class="flex items-center justify-start w-full
+                              rounded-xl px-3 py-1 border border-transparent
+
+                              hover:bg-[var(--hover-bg)]
+                              hover:border-[var(--color-primary)]
+                              transition-colors duration-300"
+                          >
+                            <img src="/icon/icon-link.svg" alt="link" class="h-6 mr-4 -rotate-45 grayscale"/>
+                            <span>Share link</span>
+                          </button>
+
                           <!--rename folder-->
                           <button
                             type="button"
