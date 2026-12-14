@@ -1,4 +1,5 @@
 import { VideoMetadataI } from '@/store/videostream/state';
+import { getCookie } from '@/utils/cookies';
 /* eslint-disable no-await-in-loop, no-param-reassign, no-empty */
 /* Utility to stream a video to a HTMLVideoElement using MediaSource Extensions (MSE).
  * Usage:
@@ -11,7 +12,7 @@ export type StreamController = {
 };
 
 function getAuthHeaders(): Record<string, string> {
-  const token = localStorage.getItem('token');
+  const token = getCookie('token');
   return token ? { Authorization: `DGTK ${token}` } : {};
 }
 

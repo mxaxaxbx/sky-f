@@ -1005,6 +1005,7 @@ import {
 import { useStore } from 'vuex';
 import { FileI } from '@/store/files/state';
 import VideoStreamer from '@/components/app/video-streamer.vue';
+import { getCookie } from '@/utils/cookies';
 import Hls from 'hls.js';
 
 const props = defineProps<{
@@ -1257,7 +1258,7 @@ async function setupHlsPlayer(source: string) {
 
   await destroyHlsPlayer();
 
-  const token = localStorage.getItem('token');
+  const token = getCookie('token');
   const proxiedSource = buildProxiedHlsUrl(source, token);
 
   if (Hls.isSupported()) {
@@ -1828,7 +1829,7 @@ async function castVideo() {
     const streamUrl = isWrappedPlaylistFile(file.value)
       ? await resolveHlsStreamUrl(file.value)
       : await store.dispatch('files/getDownloadUrl', file.value);
-    url = streamUrl ? buildProxiedHlsUrl(streamUrl, localStorage.getItem('token')) : null;
+    url = streamUrl ? buildProxiedHlsUrl(streamUrl, getCookie('token')) : null;
   } else {
     url = await store.dispatch('files/getDownloadUrl', file.value);
   }

@@ -1,6 +1,7 @@
 import { MutationTree } from 'vuex';
 
 import { decode, encode } from '@/utils/custom-enc-dec';
+import { removeCookie, setCookie } from '@/utils/cookies';
 
 import {
   AuthStateI,
@@ -58,12 +59,12 @@ export const mutations: MutationTree<AuthStateI> = {
   },
   setToken(state: AuthStateI, payload: string) {
     if (!payload) {
-      localStorage.removeItem('token');
+      removeCookie('token');
       state.token = '';
       return;
     }
     const { value } = decode(payload);
-    localStorage.setItem('token', payload);
+    setCookie('token', payload);
     state.token = value as unknown as string;
   },
   setUser(state: AuthStateI, payload: string) {

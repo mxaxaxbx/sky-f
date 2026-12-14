@@ -490,8 +490,9 @@ import {
 import { useStore } from 'vuex';
 import { useRoute, useRouter } from 'vue-router';
 import { PlanI, StorageI } from '@/store/subscriptions/state';
+import { getCookie } from '@/utils';
 
-const token = localStorage.getItem('token');
+const token = getCookie('token');
 
 const store = useStore();
 const route = useRoute();

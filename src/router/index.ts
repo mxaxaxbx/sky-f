@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router';
+import { getCookie } from '@/utils/cookies';
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -178,7 +179,7 @@ router.beforeEach((to, from, next) => {
   if (to.matched.some((record) => record.meta.requiresAuth)) {
     // this route requires auth, check if logged in
     // if not, redirect to login page.
-    if (!localStorage.getItem('token')) {
+    if (!getCookie('token')) {
       const { VUE_APP_DG_USERS_APP } = process.env;
       window.location.href = `${VUE_APP_DG_USERS_APP}/auth/provider?app=sky`;
     } else {

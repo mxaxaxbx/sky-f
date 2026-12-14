@@ -30,6 +30,7 @@ import {
   StreamController,
 } from '@/utils/mediaSourceStreaming';
 import { extractMP4Metadata } from '@/utils/mp4Metadata';
+import { getCookie } from '@/utils';
 
 type VideoFile = {
   id?: string | number;
@@ -176,7 +177,7 @@ async function getMetadata() {
     console.log('[getMetadata] Service metadata unavailable, extracting from MP4...');
     const rawStreamUrl = await resolveStreamUrl();
     if (rawStreamUrl) {
-      const token = localStorage.getItem('token');
+      const token = getCookie('token');
       const extracted = await extractMP4Metadata(rawStreamUrl, effectiveSize, token ?? undefined);
 
       if (extracted.duration) {

@@ -1,6 +1,7 @@
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 
 import { decode } from '@/utils/custom-enc-dec';
+import { getCookie } from '@/utils/cookies';
 import { camelToSnake } from '@/utils/index';
 import { getAuthProviderRedirectUrl } from './auth-redirect';
 
@@ -58,7 +59,7 @@ function customErrorHandler(error: any) {
 baseHttpClient.interceptors.request.use((config) => {
   const modifiedConfig = config;
 
-  const token = localStorage.getItem('token');
+  const token = getCookie('token');
   if (token) {
     modifiedConfig.headers.Authorization = `DGTK ${token}`;
   }

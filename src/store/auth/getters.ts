@@ -1,6 +1,7 @@
 import { GetterTree } from 'vuex';
 
 import { decode } from '@/utils/custom-enc-dec';
+import { getCookie } from '@/utils/cookies';
 import { snakeToCamel } from '@/utils';
 
 import {
@@ -13,7 +14,7 @@ import { RootStateI } from '../state';
 
 export const getters: GetterTree<AuthStateI, RootStateI> = {
   isAuth: (state) => {
-    const token = localStorage.getItem('token');
+    const token = getCookie('token');
     return !!token;
   },
   user: (state) => {

@@ -2,6 +2,7 @@ import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 
 import { camelToSnake } from '@/utils/index';
 import { decode } from '@/utils/custom-enc-dec';
+import { getCookie } from '@/utils/cookies';
 import { getAuthProviderRedirectUrl } from './auth-redirect';
 
 const DG_STORAGE = process.env.VUE_APP_DG_SKY_SVC;
@@ -46,7 +47,7 @@ function customErrorHandler(error: any) {
   switch (error.response.data?.code) {
     case 'SUBS-VAL-004': {
       console.warn('No active subscription found', error.response.data);
-      const token = localStorage.getItem('token');
+      const token = getCookie('token');
       const { VUE_APP_DG_SUBS } = process.env;
       const url = `${VUE_APP_DG_SUBS}/auth/confirmsession?token=${token}&redirect=/app/services/sky`;
       console.warn(`Redirecting to subscription page: ${url}`);
@@ -55,7 +56,7 @@ function customErrorHandler(error: any) {
     }
     case 'SUBS-VAL-005': {
       console.warn('subscription expired', error.response.data);
-      const token = localStorage.getItem('token');
+      const token = getCookie('token');
       const { VUE_APP_DG_SUBS } = process.env;
       const url = `${VUE_APP_DG_SUBS}/auth/confirmsession?token=${token}&redirect=/app/services/sky`;
       console.warn(`Redirecting to subscription page: ${url}`);
@@ -64,7 +65,7 @@ function customErrorHandler(error: any) {
     }
     case 'FW-PM-003': {
       console.log('no capacities for current active plan', error.response.data);
-      const token = localStorage.getItem('token');
+      const token = getCookie('token');
       const { VUE_APP_DG_SUBS } = process.env;
       const alert = 'No capacities for current active plan. Please upgrade your plan to continue.';
       const url = `${VUE_APP_DG_SUBS}/auth/confirmsession?token=${token}&redirect=/app/services/sky?alert=${alert}`;
@@ -74,7 +75,7 @@ function customErrorHandler(error: any) {
     }
     case 'FW-PM-020': {
       console.log('no capacities for current active plan', error.response.data);
-      const token = localStorage.getItem('token');
+      const token = getCookie('token');
       const { VUE_APP_DG_SUBS } = process.env;
       const alert = 'No capacities for current active plan. Please upgrade your plan to continue.';
       const url = `${VUE_APP_DG_SUBS}/auth/confirmsession?token=${token}&redirect=/app/services/sky?alert=${alert}`;
@@ -94,7 +95,7 @@ baseHttpClient.interceptors.request.use((config) => {
 
   // Respect an Authorization header set explicitly by the caller (e.g. the
   // share access token), instead of overwriting it with the session token.
-  const token = localStorage.getItem('token');
+  const token = getCookie('token');
   if (token && !modifiedConfig.headers.Authorization) {
     modifiedConfig.headers.Authorization = `DGTK ${token}`;
   }
