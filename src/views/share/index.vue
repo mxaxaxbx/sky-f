@@ -414,6 +414,8 @@ async function triggerStreamingDownload(): Promise<void> {
 
 // Load raw content for direct file view (when dl=1)
 async function loadRawContent(): Promise<void> {
+  // Folder shares list their files instead of opening one directly.
+  if (meta.value?.type === 'folder') return;
   if (!sharedFiles.value.length) return;
 
   const file = sharedFiles.value[0];

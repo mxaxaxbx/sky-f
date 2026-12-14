@@ -223,7 +223,7 @@
           "
         >
           <img src="/icon/icon-warning.svg" alt="warning" class="h-4 sm:h-4"/>
-          Anyone with the link{{ savedUsePassword ? ' and password' : '' }} will be able to download this {{ modelValue?.name ? 'file' : 'item' }}.
+          Anyone with the link{{ savedUsePassword ? ' and password' : '' }} will be able to download this {{ target === 'folder' ? 'folder' : 'file' }}.
         </p>
       </div>
     </template>
@@ -287,17 +287,21 @@
 
 <script setup lang="ts">
 import {
-  defineProps, defineEmits, ref, computed, watch,
+  defineProps, defineEmits, withDefaults, ref, computed, watch,
 } from 'vue';
 import { useStore } from 'vuex';
 import Modal from '@/components/global/modal.vue';
 import DateTimePicker from '@/components/global/datetime-picker.vue';
 import { FileI } from '@/store/files/state';
+import { FolderI } from '@/store/folders/state';
 import { CreatedShareI } from '@/store/shares/state';
 
-const props = defineProps<{
-  modelValue: FileI | null;
-}>();
+const props = withDefaults(defineProps<{
+  modelValue: FileI | FolderI | null;
+  target?: 'file' | 'folder';
+}>(), {
+  target: 'file',
+});
 
 const emit = defineEmits(['close']);
 const store = useStore();
@@ -343,9 +347,11 @@ async function createShare() {
   if (!props.modelValue) return;
   loading.value = true;
   try {
+    // Send exactly one of file_id / folder_id, depending on what is shared.
+    const targetId = Number(props.modelValue.id);
     const payload = {
-      fileId: Number(props.modelValue.id),
-      folderId: null as number | null,
+      fileId: props.target === 'file' ? targetId : null,
+      folderId: props.target === 'folder' ? targetId : null,
       password: null,
       expiresAt: null,
     };

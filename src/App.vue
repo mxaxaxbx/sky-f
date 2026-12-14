@@ -50,6 +50,13 @@
       @close="store.commit('files/setActiveShareFile', null)"
     />
 
+    <ShareModal
+      v-if="activeShareFolder"
+      :modelValue="activeShareFolder"
+      target="folder"
+      @close="store.commit('files/setActiveShareFolder', null)"
+    />
+
     <!-- global file input -->
     <label for="fileInputBtn"></label>
     <input
@@ -459,6 +466,7 @@ const activePreviewFile = computed(() => store.state.files.activePreviewFile);
 const previewFilesList = computed(() => store.state.files.previewFilesList);
 const activeInfoFile = computed(() => store.state.files.activeInfoFile);
 const activeShareFile = computed(() => store.state.files.activeShareFile);
+const activeShareFolder = computed(() => store.state.files.activeShareFolder);
 
 const currentYear = new Date().getFullYear();
 

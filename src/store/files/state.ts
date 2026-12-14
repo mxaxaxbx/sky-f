@@ -1,3 +1,5 @@
+import { FolderI } from '../folders/state';
+
 export interface SearchItemI {
   id: string | number;
   name: string;
@@ -58,6 +60,7 @@ export interface FilesStateI {
   previewFilesList: FileI[];
   activeInfoFile: FileI | null;
   activeShareFile: FileI | null;
+  activeShareFolder: FolderI | null;
 }
 
 export const state: FilesStateI = {
@@ -96,4 +99,5 @@ export const state: FilesStateI = {
   previewFilesList: [],
   activeInfoFile: null,
   activeShareFile: null,
+  activeShareFolder: null,
 };

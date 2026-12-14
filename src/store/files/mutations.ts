@@ -1,5 +1,7 @@
 import { MutationTree } from 'vuex';
 
+import { FolderI } from '../folders/state';
+
 import {
   FilesStateI,
   FilesResultI,
@@ -56,5 +58,8 @@ export const mutations: MutationTree<FilesStateI> = {
   },
   setActiveShareFile(state: FilesStateI, payload: FileI | null) {
     state.activeShareFile = payload;
+  },
+  setActiveShareFolder(state: FilesStateI, payload: FolderI | null) {
+    state.activeShareFolder = payload;
   },
 };
